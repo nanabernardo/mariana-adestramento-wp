@@ -30,7 +30,7 @@ function mariana_adestramento_setup() {
             'height' => 120,
             'width' => 300,
             'flex-height' => true,
-            'flex-width' => ture,
+            'flex-width' => true,
         )
     );
 
@@ -68,7 +68,7 @@ function mariana_adestramento_setup() {
 
 add_action(
     'after_setup_theme',
-    'mariana-adestramento-setup'
+    'mariana_adestramento_setup'
 );
 
 /**
@@ -85,6 +85,7 @@ function mariana_adestramento_enqueue_assets() {
     //CSS principal do tema.
     wp_enqueue_style(
         'mariana-adestramento-style',
+        get_stylesheet_uri(),
         array(),
         $theme_version
     );
