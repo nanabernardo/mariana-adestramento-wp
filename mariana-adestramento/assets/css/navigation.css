@@ -1,0 +1,209 @@
+/** 
+* Navegação principal
+* Tema: Mariana Adestramento
+*
+* Referência visual: Navbar.jsx
+*/
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.site-header {
+  position: relative;
+  z-index: 30;
+
+  width: 100%;
+  padding: 16px;
+
+  background-color: var(--color-secondary, #704b8d);
+
+  transition:
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.site-header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  gap: 16px;
+}
+
+/* ========================================
+   LOGOTIPO
+======================================== */
+
+.site-header__branding {
+  display: flex;
+  align-items: center;
+
+  margin-left: 40px;
+  flex-shrink: 0;
+}
+
+.site-header .custom-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header .custom-logo {
+  display: block;
+
+  width: auto;
+  height: 120px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Fallback quando não houver logotipo */
+
+.site-header__site-name {
+  color: #ffffff;
+
+  font-family: var(--font-display, "Outfit", "Nunito", sans-serif);
+
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ========================================
+   NAVEGAÇÃO PRINCIPAL
+======================================== */
+
+.site-header__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* Lista gerada pelo wp_nav_menu() */
+
+.primary-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* ========================================
+   LINKS
+======================================== */
+
+.primary-menu a {
+  display: inline-block;
+  padding: 8px 16px;
+  color: #ffffff;
+  font-family: var(--font-sans, "Nunito", sans-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+/* Hover */
+
+.primary-menu a:hover {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 40%);
+}
+
+/* Página ativa */
+
+.primary-menu .current-menu-item > a,
+.primary-menu .current_page_item > a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-highlight, #ee9d37);
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+/* Link para pular diretamente ao conteúdo */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+
+  z-index: 1000;
+
+  color: #ffffff;
+  background-color: var(--color-ink, #2a1240);
+
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Foco visível */
+
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.site-link:focus-visible {
+  outline: 3px solid var(--color-highlight, #ee9d37);
+
+  outline-offset: 2px;
+
+  box-shadow: 0 0 0 5px var(--color-ink, #2a1240);
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 1023px) {
+  .site-header__branding {
+    margin-left: 0;
+  }
+
+  .site-header__navigation {
+    justify-content: center;
+  }
+
+  .primary-menu {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .primary-menu a {
+    text-align: center;
+  }
+
+  .site-header__container {
+    flex-direction: column;
+  }
+}
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}
