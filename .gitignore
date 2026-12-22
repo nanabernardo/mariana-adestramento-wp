@@ -1,0 +1,22 @@
+# Ignorar tudo por padrão
+/*
+
+# Permitir o proprio .gitignore
+!/.gitignore
+
+# Permitir apenas o tema personalizado
+!/themes/
+/themes/*
+!/themes/mariana-adestramento/
+
+# Permitir apenas o plugin personalizado
+!/plugins/
+/plugins/*
+!/plugins/mariana-conteudos/
+
+# Arquivos sensiveis e temporarios
+**/.env
+**/.env.*
+**/*.log
+**/node_modules/
+**/.DS_Store
