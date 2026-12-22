@@ -104,3 +104,5 @@
         <?php endif; ?>
     </div>
 </header>
+
+<div class="site-header__overlay" hidden aria-hidden="true"></div>

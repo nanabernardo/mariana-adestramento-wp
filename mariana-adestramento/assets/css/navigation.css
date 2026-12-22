@@ -14,6 +14,7 @@
   z-index: 30;
 
   width: 100%;
+  box-sizing: border-box;
   padding: 16px;
 
   background-color: var(--color-secondary, #704b8d);
@@ -21,6 +22,11 @@
   transition:
     background-color 300ms ease,
     box-shadow 300ms ease;
+}
+
+/* Cabeçalho após rolagem somente no desktop */
+.site-header.is-scrooled {
+  background-color: var(--color-primary-dark, #4a1f6b);
 }
 
 /* ========================================
@@ -72,6 +78,101 @@
   font-size: 24px;
   font-weight: 600;
   text-decoration: none;
+}
+
+/* botão mobile */
+.site-header__menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 8px;
+
+  border: 0;
+  border-radius: 8px;
+
+  color: #ffffff;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.site-header__menu-toggle[hidden] {
+  display: none;
+}
+
+/* icone hamburguer */
+.site-header__menu-icon {
+  position: relative;
+
+  display: block;
+
+  width: 24px;
+  height: 2px;
+
+  background-color: currentColor;
+
+  transition: background-color 200ms ease;
+}
+
+.site-header__menu-icon::before,
+.site-header__menu-icon::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+
+  width: 24px;
+  height: 2px;
+
+  background-color: currentColor;
+
+  transition:
+    top 200ms ease,
+    transform 200ms ease;
+}
+
+/* quando o menu estiver aberto */
+.site-header.is-menu-open .site-header__menu-icon {
+  background-color: transparent;
+}
+
+.site-header.is-menu-open .site-header__menu-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.site-header.is-menu-open .site-header__menu-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.site-header__menu-icon::before {
+  top: -7px;
+}
+
+.site-header__menu-icon::after {
+  top: 7px;
+}
+
+/* overlay */
+.site-header__overlay {
+  display: none;
+}
+
+.site-header__overlay:not([hidden]) {
+  position: fixed;
+  inset: 0;
+
+  z-index: 29;
+
+  display: block;
+
+  background-color: rgb(0 0 0 / 60%);
+  backdrop-filter: blur(4px);
 }
 
 /* ========================================
@@ -195,6 +296,45 @@
 
   .site-header__container {
     flex-direction: column;
+  }
+  .site-header.is-scrolled {
+    background-color: var(--color-secondary, #704b8d);
+  }
+
+  .site-header.has-navigation-js .site-header__container {
+    flex-direction: row;
+  }
+
+  .site-header.has-navigation-js .site-header__menu-toggle {
+    display: flex;
+  }
+
+  .site-header.has-navigation-js .site-header__navigation {
+    position: absolute;
+
+    top: 100%;
+    left: 16px;
+    right: 16px;
+
+    z-index: 31;
+
+    display: none;
+
+    padding: 24px 16px;
+
+    border-radius: 16px;
+
+    background-color: var(--color-primary, #642e8e);
+
+    box-shadow: var(--shadow-card, 0 12px 30px -12px rgb(0 0 0 / 45%));
+  }
+
+  .site-header.has-navigation-js.is-menu-open .site-header__navigation {
+    display: flex;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
   }
 }
 
