@@ -60,7 +60,7 @@ function mariana_register_services_groups() {
             'hierarchical' => true, //permite organizar os grupos como categorias
             'public' => true,
             'show_ui' => true,
-            'show_admin_colum' => true, // mostra o grupo na listagem dos serviços
+            'show_admin_column' => true, // mostra o grupo na listagem dos serviços
             'show_in_rest' => true, // dispobibiliza a taxonomia ao editor de blocos
             'rewrite' => false, // evita criar URLs públicas específicas para os grupos nesta etapa
         )
